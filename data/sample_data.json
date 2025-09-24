@@ -1,0 +1,96 @@
+{
+  "description": "Titanic API için örnek test verileri",
+  "examples": {
+    "hayatta_kalan_örnekleri": [
+      {
+        "isim": "Zengin kadın yolcu",
+        "veri": {
+          "pclass": 1,
+          "sex": "female",
+          "age": 29,
+          "sibsp": 0,
+          "parch": 0,
+          "fare": 211.3375
+        },
+        "açıklama": "1. sınıf, genç kadın, yalnız seyahat"
+      },
+      {
+        "isim": "Çocuklu anne",
+        "veri": {
+          "pclass": 2,
+          "sex": "female",
+          "age": 30,
+          "sibsp": 0,
+          "parch": 2,
+          "fare": 23.0
+        },
+        "açıklama": "2. sınıf, kadın, 2 çocuklu"
+      },
+      {
+        "isim": "Genç kız",
+        "veri": {
+          "pclass": 1,
+          "sex": "female",
+          "age": 16,
+          "sibsp": 1,
+          "parch": 1,
+          "fare": 120.0
+        },
+        "açıklama": "1. sınıf, genç kız, aile ile"
+      }
+    ],
+    "hayatta_kalmayan_örnekleri": [
+      {
+        "isim": "Fakir erkek yolcu",
+        "veri": {
+          "pclass": 3,
+          "sex": "male",
+          "age": 22,
+          "sibsp": 1,
+          "parch": 0,
+          "fare": 7.25
+        },
+        "açıklama": "3. sınıf, genç erkek, kardeş ile"
+      },
+      {
+        "isim": "Yaşlı erkek yolcu",
+        "veri": {
+          "pclass": 3,
+          "sex": "male",
+          "age": 65,
+          "sibsp": 0,
+          "parch": 0,
+          "fare": 7.75
+        },
+        "açıklama": "3. sınıf, yaşlı erkek, yalnız"
+      },
+      {
+        "isim": "Orta yaş erkek",
+        "veri": {
+          "pclass": 2,
+          "sex": "male",
+          "age": 35,
+          "sibsp": 0,
+          "parch": 0,
+          "fare": 15.0
+        },
+        "açıklama": "2. sınıf, orta yaş erkek"
+      }
+    ]
+  },
+  "curl_komutları": {
+    "hayatta_kalan": "curl -X POST http://localhost:5000/predict -H \"Content-Type: application/json\" -d '{\"pclass\": 1, \"sex\": \"female\", \"age\": 29, \"sibsp\": 0, \"parch\": 0, \"fare\": 211.3375}'",
+    "hayatta_kalmayan": "curl -X POST http://localhost:5000/predict -H \"Content-Type: application/json\" -d '{\"pclass\": 3, \"sex\": \"male\", \"age\": 22, \"sibsp\": 1, \"parch\": 0, \"fare\": 7.25}'"
+  },
+  "python_örnekleri": {
+    "requests_kullanımı": "import requests\n\nurl = 'http://localhost:5000/predict'\ndata = {'pclass': 1, 'sex': 'female', 'age': 29, 'sibsp': 0, 'parch': 0, 'fare': 211.3375}\nresponse = requests.post(url, json=data)\nprint(response.json())"
+  },
+  "alan_açıklamaları": {
+    "pclass": "Yolcu sınıfı (1=Birinci sınıf, 2=İkinci sınıf, 3=Üçüncü sınıf)",
+    "sex": "Cinsiyet ('male' veya 'female')",
+    "age": "Yaş (0-150 arası sayı)",
+    "sibsp": "Gemideki kardeş/eş sayısı (0 veya pozitif sayı)",
+    "parch": "Gemideki ebeveyn/çocuk sayısı (0 veya pozitif sayı)",
+    "fare": "Bilet ücreti (0 veya pozitif sayı)"
+  }
+}
